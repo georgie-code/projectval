@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tanith, Will You Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            padding-top: 60px;
+            overflow-x: hidden;
+        }
+
+        .tanith {
+            font-size: 3em;
+            font-weight: bold;
+            letter-spacing: 6px;
+            color: #ff9de6;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #ff4dd2,
+                0 0 20px #ff4dd2,
+                0 0 40px #ff1ac6;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.9; }
+            to { opacity: 1; }
+        }
+
+        p { font-size: 1.2em; margin: 20px; }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        #yesBtn {
+            background-color: #ff2e63;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #ff2e63;
+            position: absolute;
+        }
+
+        .prizeBtn {
+            background-color: #ff4dd2;
+            color: white;
+        }
+
+        .formBtn {
+            background-color: white;
+            color: #ff2e63;
+        }
+
+        img {
+            width: 80%;
+            max-width: 320px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-800px); opacity: 0; }
+        }
+
+        #selectedPrizes div {
+            margin: 10px;
+            padding: 10px;
+            border: 2px solid #fff;
+            border-radius: 15px;
+            background-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<audio id="loveSong" loop>
+    <source src="mylove.mp3" type="audio/mpeg">
+</audio>
+
+<div id="mainContent">
+
+    <h1 class="tanith">Tanith 💖</h1>
+
+    <p>
+        From the moment you came into my life,
+        everything felt lighter, happier, and more meaningful.
+    </p>
+
+    <img src="pookie.jpg">
+
+    <p>
+        You make me smile when I need it most.
+        You support me. You inspire me.
+        And honestly… I can’t imagine doing life without you.
+    </p>
+
+    <h2>Will You Be My Valentine? 💕</h2>
+
+    <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😅</button>
+
+</div>
+
+<script>
+
+function sayYes() {
+    let audio = document.getElementById("loveSong");
+    audio.play().catch(() => {});
+
+    document.getElementById("mainContent").innerHTML = `
+        <h1 class="tanith">Tanith 💖</h1>
+        <h2>You said YES!!! 😍</h2>
+        <p>Pick as many Mystery Valentine Prizes as you like…</p>
+
+        <button class="prizeBtn" onclick="prize('Flowers', 'To emphasise your beauty and radiance!')">Mystery Prize #1 🎁</button>
+        <button class="prizeBtn" onclick="prize('🌹 Surprise Dinner', 'Because why not :)')">Mystery Prize #2 🎀</button>
+        <button class="prizeBtn" onclick="prize('💌 Sweet Treats', 'Because your sweetness knows no bounds!')">Mystery Prize #3 💌</button>
+
+        <br><br>
+
+        <!-- GOOGLE FORM BUTTON -->
+        <a href="https://forms.gle/KD6PWnngBgr4TvNx9" target="_blank">
+            <button class="formBtn">
+                Answer My Secret Valentine Questions 💌
+            </button>
+        </a>
+
+        <div id="selectedPrizes" style="margin-top:30px;"></div>
+    `;
+
+    startHearts();
+}
+
+function moveButton() {
+    let button = document.getElementById("noBtn");
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
+
+function prize(title, description) {
+    let container = document.getElementById("selectedPrizes");
+    let prizeDiv = document.createElement("div");
+    prizeDiv.innerHTML = "<h3>" + title + "</h3><p>" + description + "</p>";
+    container.appendChild(prizeDiv);
+
+    for (let i = 0; i < 8; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+</script>
+
+</body>
+</html>
